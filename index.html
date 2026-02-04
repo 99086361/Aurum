@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aurum</title>
+
+  <!-- Icon font -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TITLE SCREEN -->
+  <div class="screen active" id="title-screen">
+    <h1>AURUM</h1>
+    <p>Where lineage meets longing.</p>
+    <button id="enter">Enter Society</button>
+  </div>
+
+  <!-- TUTORIAL SCREEN -->
+  <div class="screen" id="tutorial-screen">
+    <h2>The Rules of Courtship</h2>
+    <p>
+      Swipe right to express favor.<br>
+      Swipe left to decline discreetly.
+    </p>
+    <button id="begin">Begin Introductions</button>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="screen" id="app-screen">
+
+    <!-- INTRODUCTIONS -->
+    <section class="page active" id="page-introductions">
+      <div class="profile-card">
+        <img id="profile-img" src="" alt="Portrait">
+        <h3 id="profile-name"></h3>
+        <p class="bio" id="profile-bio"></p>
+
+        <div class="actions">
+          <button id="decline">Decline</button>
+          <button id="favor">Favor</button>
+        </div>
+
+        <button id="view-profile">View Full Profile</button>
+      </div>
+    </section>
+
+    <!-- CORRESPONDENCE -->
+    <section class="page" id="page-correspondence">
+      <h2>Correspondence</h2>
+      <p>No active correspondence at this time.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="page-about">
+      <h2>About Aurum</h2>
+      <p>
+        Aurum is a private introduction society.<br><br>
+        Membership is discreet.<br>
+        Intentions are assumed serious.
+      </p>
+    </section>
+<!-- REVIEW COMPLETE -->
+<section class="page" id="page-complete">
+  <h2>Introductions Concluded</h2>
+  <p>
+    You have now been presented with all eligible members of society.<br><br>
+    Further correspondence will proceed according to your expressed favor.
+  </p>
+</section>
+
+    <!-- NAV -->
+    <nav class="bottom-nav">
+      <button data-page="introductions"><i class="fa-solid fa-heart"></i></button>
+      <button data-page="correspondence"><i class="fa-solid fa-envelope"></i></button>
+      <button data-page="about"><i class="fa-solid fa-circle-info"></i></button>
+    </nav>
+
+  </div>
+
+  <!-- MODAL -->
+  <div id="profile-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="modal-name"></h2>
+      <p id="modal-estate"></p>
+      <p id="modal-education"></p>
+      <p id="modal-reputation"></p>
+      <p id="modal-fullbio"></p>
+      <button id="close-profile">Close Dossier</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

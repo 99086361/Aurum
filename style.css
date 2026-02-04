@@ -1,0 +1,204 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #0f1115;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  color: #e6e2d8;
+}
+
+h1, h2, h3 {
+  color: #d4c28a;
+  letter-spacing: 2px;
+}
+
+button {
+  background: none;
+  border: 1px solid #bfa76a;
+  color: inherit;
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: rgba(191,167,106,0.15);
+  transform: translateY(-2px);
+}
+
+.screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(12px);
+
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+
+  background: #16181d;
+  border: 1px solid #bfa76a;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+
+/* APP LAYOUT */
+#app-screen {
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+}
+
+.page {
+  flex: 1;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.page.active {
+  display: flex;
+}
+
+/* CARD */
+.profile-card {
+  background: #16181d;
+  border: 1px solid #bfa76a;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 320px;
+  transition: transform 0.5s ease, opacity 0.5s ease,
+              border-color 0.3s, box-shadow 0.3s;
+}
+
+.profile-card img {
+  width: 100%;
+  border: 1px solid #bfa76a;
+  margin-bottom: 15px;
+}
+
+.profile-card.accept {
+  border-color: #3aa76d;
+  box-shadow: 0 0 25px rgba(58,167,109,0.5);
+}
+
+.profile-card.reject {
+  border-color: #a73a3a;
+  box-shadow: 0 0 25px rgba(167,58,58,0.5);
+}
+
+.profile-card.swipe-right {
+  transform: translateX(400px) rotate(10deg);
+  opacity: 0;
+}
+
+.profile-card.swipe-left {
+  transform: translateX(-400px) rotate(-10deg);
+  opacity: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+/* NAV */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.bottom-nav button {
+  width: 56px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-nav i {
+  font-size: 18px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #16181d;
+  border: 1px solid #bfa76a;
+  padding: 30px;
+  max-width: 400px;
+}
+#page-complete p {
+  font-style: italic;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+.bottom-nav button.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+/* APP CONTAINER SIZE CONTROL */
+.screen,
+.page {
+  width: 100%;
+  max-width: 420px;
+
+  height: 85vh;          /* key line */
+  max-height: 700px;
+
+  box-sizing: border-box;
+  padding: 24px;
+
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #16181d;
+  border: 1px solid #bfa76a;
+  border-radius: 18px;
+}
+
+/* Active screen/page */
+.screen.active,
+.page.active {
+  display: flex;
+}
